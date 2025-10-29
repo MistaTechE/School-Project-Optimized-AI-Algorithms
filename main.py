@@ -1,5 +1,5 @@
 #main program
-from ai_algo.py import ai_algo
+import ai_algo from ai_algo.py
 
 
 # Entry Point for program to run

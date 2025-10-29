@@ -1,7 +1,7 @@
 import matplotlib as plt
 import pandas as pd
-import numpy np
-import seaborn sns
+import numpy as np
+import seaborn as sns
 import sklearn as sk
 #How do I import all of this
 
