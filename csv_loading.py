@@ -36,4 +36,4 @@ def data_inspection(dataframe):
         print("Duplicate rows removed:")
         print(removed_count)
 
-    return 0
+    return dataframe
