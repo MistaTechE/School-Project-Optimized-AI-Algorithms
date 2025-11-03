@@ -2,10 +2,11 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import seaborn as sns
-from sklearn.metrics import mean_squared_error, mean_absolute_error
-import xgboost as xgb
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 import joblib
 from datetime import timedelta
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
 
 #TODO did the import work?
 
