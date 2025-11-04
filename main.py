@@ -1,5 +1,5 @@
 #main program
-#from ai_algo.py import ai_algo
+from random_forest import rfr
 from csv_loading import load_data, data_inspection
 from define_target_features import define_model
 
@@ -8,7 +8,8 @@ def main():
     #TODO need to fix path because this only works on this machine
     df = load_data("data\Data-Table_1.csv")
     dataframe = data_inspection(df)
-    define_model(dataframe)
+    X_train, X_test, y_train, y_test, features = define_model(dataframe)
+    rfr(X_train, X_test, y_train, y_test, features)
 
 if __name__ == "__main__":
     main()
