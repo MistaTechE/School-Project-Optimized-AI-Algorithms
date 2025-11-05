@@ -46,5 +46,6 @@ def rfr(X_train, y_train, X_test, y_test, features):
 
     print("\nFeature Importance:")
     print(importances)
+    #save to csv
     importances.to_csv("feature_importance.csv", index=False)
     #return 0
