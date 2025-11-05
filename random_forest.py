@@ -29,13 +29,22 @@ def rfr(X_train, y_train, X_test, y_test, features):
     print(f"R² Score: {r2:.3f}")
 
     #save results
+    r2_mae_results = pd.DataFrame({
+        "Mean Absolute Error (MAE)": [r2],
+        "R² Score": [mae]
+    })
+
+    r2_mae_results.to_csv("data/r2_mae_results.csv", index=False)
+
+
+    #save results
     results = pd.DataFrame({
         "Actual": y_test,
         "Predicted": y_pred
     })
-    results.to_csv("model_predictions.csv", index=False)
+    results.to_csv("data/model_predictions.csv", index=False)
 
-    print("\nPredictions saved to 'data/model_predictions.csv'.")
+    #print("\nPredictions saved to 'data/model_predictions.csv'.")
 
     #which features affected predictions most
     importances = pd.DataFrame({
