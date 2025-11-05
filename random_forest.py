@@ -30,8 +30,8 @@ def rfr(X_train, y_train, X_test, y_test, features):
 
     #save results
     r2_mae_results = pd.DataFrame({
-        "Mean Absolute Error (MAE)": [r2],
-        "R² Score": [mae]
+        "Mean Absolute Error (MAE)": [mae],
+        "R² Score": [r2]
     })
 
     r2_mae_results.to_csv("data/r2_mae_results.csv", index=False)
