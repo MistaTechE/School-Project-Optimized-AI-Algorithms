@@ -35,7 +35,7 @@ def rfr(X_train, y_train, X_test, y_test, features):
     })
     results.to_csv("model_predictions.csv", index=False)
 
-    print("\nPredictions saved to 'model_predictions.csv'.")
+    print("\nPredictions saved to 'data/model_predictions.csv'.")
 
     #which features affected predictions most
     importances = pd.DataFrame({
@@ -46,5 +46,5 @@ def rfr(X_train, y_train, X_test, y_test, features):
     print("\nFeature Importance:")
     print(importances)
     #save to csv
-    importances.to_csv("feature_importance.csv", index=False)
+    importances.to_csv("data/feature_importance.csv", index=False)
     #return 0
