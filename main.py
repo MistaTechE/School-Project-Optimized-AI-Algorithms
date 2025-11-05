@@ -8,8 +8,8 @@ def main():
     #TODO need to fix path because this only works on this machine
     df = load_data("data\Data-Table_1.csv")
     dataframe = data_inspection(df)
-    X_train, X_test, y_train, y_test, features = define_model(dataframe)
-    rfr(X_train, X_test, y_train, y_test, features)
+    X_train, y_train, X_test, y_test, features = define_model(dataframe)
+    rfr(X_train, y_train, X_test, y_test, features)
 
 if __name__ == "__main__":
     main()
