@@ -7,8 +7,11 @@ from define_target_features import define_model
 def main():
     #TODO need to fix path because this only works on this machine
     df = load_data("data\Data-Table_1.csv")
+    #check out and fix data
     dataframe = data_inspection(df)
+    #train model
     X_train, y_train, X_test, y_test, features = define_model(dataframe)
+    #run and test model
     rfr(X_train, y_train, X_test, y_test, features)
 
 if __name__ == "__main__":

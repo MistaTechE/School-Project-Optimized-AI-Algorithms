@@ -2,7 +2,7 @@
 # in the attached "DQN1 Case Study" and data provided in the attached “DQN1 Dataset
 from sklearn.ensemble import RandomForestRegressor
 import pandas as pd
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+from sklearn.metrics import mean_absolute_error, r2_score
 import numpy as np
 
 def rfr(X_train, y_train, X_test, y_test, features):
@@ -27,7 +27,6 @@ def rfr(X_train, y_train, X_test, y_test, features):
     print("\nModel Evaluation Results:")
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
     print(f"R² Score: {r2:.3f}")
-    print(f"Root Mean Squared Error (RMSE): {rmse:.3f}")
 
     #save results
     results = pd.DataFrame({

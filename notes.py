@@ -26,3 +26,5 @@ from sklearn.ensemble import RandomForestRegressor
 #TODO maybe use in next iteration
 #mean squared error, any large jumps?
 #rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+#    print(f"Root Mean Squared Error (RMSE): {rmse:.3f}")
+#from sklearn.metrics import mean_squared_error
