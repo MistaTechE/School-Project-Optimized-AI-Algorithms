@@ -2,8 +2,9 @@
 import pandas as pd
 
 def load_data(path):
-    #load csv
+    #load csv as dataframe
     df = pd.read_csv(path)
+    #fix true/false to 0 or 1
     df["isWeekend"] = df["isWeekend"].astype(int)
     return df
 
@@ -16,8 +17,7 @@ def data_inspection(dataframe):
     #print("info")
     #print(dataframe.info())
 
-    # Use .drop_duplicates() to remove duplicate rows
-    # The 'inplace=True' argument modifies the DataFrame directly
+    #remove duplicate rows
     initial_rows = dataframe.shape[0]
     dataframe.drop_duplicates(inplace=True)
     final_rows = dataframe.shape[0]

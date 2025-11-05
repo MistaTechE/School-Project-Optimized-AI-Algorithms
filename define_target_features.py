@@ -1,21 +1,24 @@
-#define the target, features,
+#define_target_features.py
 from sklearn.model_selection import train_test_split
 def define_model(dataframe):
 
     #define target
     target = "healthRiskScore"
+    y = dataframe[target]
 
-    #define features
     features = [
-        "tempmax", "tempmin", "pm2.5", "no2", "co2",
-        "humidity", "pressure", "windspeed", "precip",
-        "dayOfWeek", "isWeekend", "severityScore"
+        "datetimeEpoch", "tempmax", "tempmin", "temp",
+        "feelslikemax", "feelslikemin", "feelslike",
+        "pm2.5", "no2", "co2", "dew", "humidity",
+        "precip", "precipprob", "precipcover",
+        "windgust", "windspeed", "winddir",
+        "pressure", "cloudcover", "visibility",
+        "solarradiation", "solarenergy", "uvindex",
+        "severerisk", "sunriseEpoch", "sunsetEpoch",
+        "moonphase", "tempRange", "heatIndex", "severityScore",
+        "month", "dayOfWeek", "isWeekend"
     ]
-
-    X = dataframe[features]   #feature matrix
-    y = dataframe[target]     #target vector
-
-
+    X = dataframe[features]
 
     #split into training and testing
     X_train, X_test, y_train, y_test = train_test_split(
