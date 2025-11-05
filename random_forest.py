@@ -3,6 +3,7 @@
 from sklearn.ensemble import RandomForestRegressor
 import pandas as pd
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import numpy as np
 
 def rfr(X_train, y_train, X_test, y_test, features):
     model = RandomForestRegressor(
@@ -22,9 +23,11 @@ def rfr(X_train, y_train, X_test, y_test, features):
     #R² score, predictions fit?
     r2 = r2_score(y_test, y_pred)
 
+
     print("\nModel Evaluation Results:")
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
     print(f"R² Score: {r2:.3f}")
+    print(f"Root Mean Squared Error (RMSE): {rmse:.3f}")
 
     #save results
     results = pd.DataFrame({
