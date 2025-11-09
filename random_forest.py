@@ -7,6 +7,7 @@ def rfr(X_train, y_train, X_test, y_test, features):
     #call the rfr model from sklearn
     model = RandomForestRegressor(
         n_estimators=200,
+        max_depth=None,
         random_state=42,
         n_jobs=-1
     )
