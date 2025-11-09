@@ -6,7 +6,7 @@ def define_model(dataframe):
     target = "healthRiskScore"
     y = dataframe[target]
 
-    features = [
+    all_features = [
         "datetimeEpoch", "tempmax", "tempmin", "temp",
         "feelslikemax", "feelslikemin", "feelslike",
         "pm2.5", "no2", "co2", "dew", "humidity",
@@ -18,6 +18,10 @@ def define_model(dataframe):
         "moonphase", "tempRange", "heatIndex", "severityScore",
         "month", "dayOfWeek", "isWeekend"
     ]
+
+    #keep only columns that exist after correlated feature removal
+    features = [col for col in all_features if col in dataframe.columns]
+
     X = dataframe[features]
 
     #split into training and testing

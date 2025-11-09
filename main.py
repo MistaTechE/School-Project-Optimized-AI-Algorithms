@@ -13,7 +13,7 @@ def main():
     #train model
     X_train, y_train, X_test, y_test, features = define_model(dataframe)
     #run and test model
-    rfr(X_train, y_train, X_test, y_test, features)
+    scores = rfr(X_train, y_train, X_test, y_test, features, dataframe)
 
 if __name__ == "__main__":
     main()
