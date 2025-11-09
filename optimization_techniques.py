@@ -9,6 +9,7 @@ def remove_correlated_features(dataframe, threshold=0.9):
     #correlation matrix with absolute values
     corr_matrix = dataframe.corr().abs()
 
+    #TODO look into this code more, decide if seaborn would be better
     #select top of the correlation matrix
     upper = corr_matrix.where(
         np.triu(np.ones(corr_matrix.shape), k=1).astype(bool)
