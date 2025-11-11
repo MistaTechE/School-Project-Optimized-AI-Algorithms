@@ -21,6 +21,9 @@ def define_model(dataframe):
 
     #keep only columns that exist after correlated feature removal
     features = [col for col in all_features if col in dataframe.columns]
+    #TODO try printing
+    #print("*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#**#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#**#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*")
+    #print(features)
 
     X = dataframe[features]
 
