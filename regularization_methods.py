@@ -148,7 +148,7 @@ def regularized_rfr_CV_features_removed(dataframe):
     }).sort_values(by="Importance", ascending=False)
 
     #set threshold based on number of features
-    threshold = 1 / len(X.columns)
+    threshold = 1 / (len(X.columns) * 2)
     print(f"\nUsing importance threshold: {threshold:.4f}")
 
     low_importance = feature_importance[feature_importance["Importance"] < threshold]
