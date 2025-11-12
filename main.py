@@ -2,7 +2,7 @@
 from random_forest import rfr
 from csv_loading import load_data, data_inspection
 from define_target_features import define_model
-from regularization_methods import regularized_random_forest_CV, cross_val_rfr, regularized_random_forest_CV_larger_leaf_node #, regularized_random_forest_CV_more_trees
+from regularization_methods import regularized_random_forest_CV, cross_val_rfr #, regularized_random_forest_CV_larger_leaf_node, regularized_random_forest_CV_more_trees
 
 # Entry Point for program to run
 def main():
@@ -25,8 +25,8 @@ def main():
     regularized_random_forest_CV(dataframe)
     #print("### More Trees RRF with CV")
     #regularized_random_forest_CV_more_trees(dataframe)
-    print("### Larger leaf nodes")
-    regularized_random_forest_CV_larger_leaf_node(dataframe)
+    #print("### Larger leaf nodes")
+    #regularized_random_forest_CV_larger_leaf_node(dataframe)
     print("Program Pau")
 
 if __name__ == "__main__":

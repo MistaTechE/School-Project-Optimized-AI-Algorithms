@@ -166,64 +166,65 @@ def regularized_random_forest_CV(dataframe):
 #     print("Feature importances saved to 'data/regularized_feature_importance_CV_more_trees.csv'.")
 
 
-def regularized_random_forest_CV_larger_leaf_node(dataframe):
-    #regularized random forest
-    model = RandomForestRegressor(
-        n_estimators=200,         # Number of trees in the forest
-        max_depth=10,              # Limit tree depth to prevent overfitting
-        min_samples_split=10,      # Require at least 10 samples to split a node
-        min_samples_leaf=10,        # Require at least 10 samples in each leaf node
-        max_features='sqrt',       # Each tree sees only a random subset of features
-        random_state=42,
-        n_jobs=-1
-    )
-
-    # Create k-fold cross-validator
-    kf = KFold(n_splits=5, shuffle=True, random_state=42)
-
-    # Compute R² scores across folds
-    X = dataframe.drop(columns=['healthRiskScore'])
-    y = dataframe['healthRiskScore']
-    scores = cross_val_score(model, X, y, cv=kf, scoring='r2')
-
-    print("Larger leaf nodes:")
-    print(f"Regularized Cross-validation R² scores: {scores}")
-    print(f"Mean R²: {np.mean(scores):.3f} | Std Dev: {np.std(scores):.3f}")
-
-    mae_scores = -cross_val_score(model, X, y, cv=kf, scoring='neg_mean_absolute_error')
-    print(f"Regularized Cross-validation MAE scores: {mae_scores}")
-    print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
-
-    #cross-validation info
-    regularized_cross_validation_info = pd.DataFrame({
-        "Mean R²": [np.mean(scores)],
-        "Std Dev:": [np.std(scores)],
-        "MAE:": [np.mean(mae_scores)],
-        "MAE Std Dev:": [np.std(mae_scores)]
-    })
-    #save cross_validation_info to csv
-    regularized_cross_validation_info.to_csv("data/regularized_cross_validation_info_larger_leaf.csv", index=False)
-
-
-    importances_list = []
-
-    for train_idx, test_idx in kf.split(X):
-        X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
-        y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
-
-        # Fit model on current fold
-        model.fit(X_train, y_train)
-
-        #importances per fold
-        perm_importance = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=42)
-        importances_list.append(perm_importance.importances_mean)
-
-    # Average importances across folds
-    mean_importances = np.mean(importances_list, axis=0)
-    feature_importance = pd.DataFrame({
-        "Feature": X.columns,
-        "Importance": mean_importances
-    }).sort_values(by="Importance", ascending=False)
-
-    feature_importance.to_csv("data/regularized_feature_importance_CV_larger_leaf.csv", index=False)
-    print("Feature importances saved to 'data/regularized_feature_importance_CV_larger_leaf.csv'.")
+#lowered the r2 score raised the MAE
+# def regularized_random_forest_CV_larger_leaf_node(dataframe):
+#     #regularized random forest
+#     model = RandomForestRegressor(
+#         n_estimators=200,         # Number of trees in the forest
+#         max_depth=10,              # Limit tree depth to prevent overfitting
+#         min_samples_split=10,      # Require at least 10 samples to split a node
+#         min_samples_leaf=10,        # Require at least 10 samples in each leaf node
+#         max_features='sqrt',       # Each tree sees only a random subset of features
+#         random_state=42,
+#         n_jobs=-1
+#     )
+#
+#     # Create k-fold cross-validator
+#     kf = KFold(n_splits=5, shuffle=True, random_state=42)
+#
+#     # Compute R² scores across folds
+#     X = dataframe.drop(columns=['healthRiskScore'])
+#     y = dataframe['healthRiskScore']
+#     scores = cross_val_score(model, X, y, cv=kf, scoring='r2')
+#
+#     print("Larger leaf nodes:")
+#     print(f"Regularized Cross-validation R² scores: {scores}")
+#     print(f"Mean R²: {np.mean(scores):.3f} | Std Dev: {np.std(scores):.3f}")
+#
+#     mae_scores = -cross_val_score(model, X, y, cv=kf, scoring='neg_mean_absolute_error')
+#     print(f"Regularized Cross-validation MAE scores: {mae_scores}")
+#     print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
+#
+#     #cross-validation info
+#     regularized_cross_validation_info = pd.DataFrame({
+#         "Mean R²": [np.mean(scores)],
+#         "Std Dev:": [np.std(scores)],
+#         "MAE:": [np.mean(mae_scores)],
+#         "MAE Std Dev:": [np.std(mae_scores)]
+#     })
+#     #save cross_validation_info to csv
+#     regularized_cross_validation_info.to_csv("data/regularized_cross_validation_info_larger_leaf.csv", index=False)
+#
+#
+#     importances_list = []
+#
+#     for train_idx, test_idx in kf.split(X):
+#         X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
+#         y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
+#
+#         # Fit model on current fold
+#         model.fit(X_train, y_train)
+#
+#         #importances per fold
+#         perm_importance = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=42)
+#         importances_list.append(perm_importance.importances_mean)
+#
+#     # Average importances across folds
+#     mean_importances = np.mean(importances_list, axis=0)
+#     feature_importance = pd.DataFrame({
+#         "Feature": X.columns,
+#         "Importance": mean_importances
+#     }).sort_values(by="Importance", ascending=False)
+#
+#     feature_importance.to_csv("data/regularized_feature_importance_CV_larger_leaf.csv", index=False)
+#     print("Feature importances saved to 'data/regularized_feature_importance_CV_larger_leaf.csv'.")
