@@ -5,8 +5,6 @@ import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 import seaborn as sns
-from sklearn.model_selection import cross_val_score, KFold
-from sklearn.ensemble import RandomForestRegressor
 
 def remove_correlated_features(dataframe, threshold=0.9):
 

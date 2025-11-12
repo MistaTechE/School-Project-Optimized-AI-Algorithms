@@ -28,8 +28,8 @@ def data_inspection(dataframe):
     #print(dataframe.head())
     #print("shape:")
     #print(dataframe.shape)
-    print("#################################info")
-    print(dataframe.info())
+    #print("#################################info")
+    #print(dataframe.info())
 
     #print(initial_rows == final_rows)
     #if (initial_rows == final_rows):
@@ -41,11 +41,11 @@ def data_inspection(dataframe):
     # Assuming 'df' is your DataFrame
     dataframe_features_removed = remove_correlated_features(dataframe, threshold=0.9)
     #TODO REMOVE DEBUG STATEMENTS
-    print("*******************************************************Dataframe Head:")
-    print(dataframe_features_removed.head())
-    print("shape:")
-    print(dataframe_features_removed.shape)
-    print("info")
-    print(dataframe_features_removed.info())
+    #print("*******************************************************Dataframe Head:")
+    #print(dataframe_features_removed.head())
+    #print("shape:")
+    #print(dataframe_features_removed.shape)
+    #print("info")
+    #print(dataframe_features_removed.info())
 
     return dataframe_features_removed
