@@ -5,7 +5,7 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import cross_val_score, KFold
 import numpy as np
 
-def rfr(X_train, y_train, X_test, y_test, features):
+def rfr(X_train, y_train, X_test, y_test, features, stuff=''):
     #call the rfr model from sklearn
     model = RandomForestRegressor(
         n_estimators=200,
@@ -34,14 +34,16 @@ def rfr(X_train, y_train, X_test, y_test, features):
         "Mean Absolute Error (MAE)": [mae],
         "R² Score": [r2]
     })
-    r2_mae_results.to_csv("data/r2_mae_results.csv", index=False)
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
+    r2_mae_results.to_csv(f"data/r2_mae_results{suffix}.csv", index=False)
 
     #save results
     results = pd.DataFrame({
         "Actual": y_test,
         "Predicted": y_pred
     })
-    results.to_csv("data/model_predictions.csv", index=False)
+    results.to_csv(f"data/model_predictions{suffix}.csv", index=False)
 
     #which features affected predictions most
     importances = pd.DataFrame({
@@ -49,7 +51,7 @@ def rfr(X_train, y_train, X_test, y_test, features):
         "Importance": model.feature_importances_
     }).sort_values(by="Importance", ascending=False)
     #save importantces to csv
-    importances.to_csv("data/feature_importance.csv", index=False)
+    importances.to_csv(f"data/feature_importance{suffix}.csv", index=False)
 
     #print("\nFeature Importance:")
     #print(importances)

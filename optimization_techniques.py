@@ -6,16 +6,19 @@ matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 import seaborn as sns
 
-def remove_correlated_features(dataframe, threshold=0.9):
+def remove_correlated_features(dataframe, stuff='', threshold=0.9):
 
     #correlation matrix with absolute values
     corr_matrix = dataframe.corr().abs()
 
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
+
     plt.figure(figsize=(12,8))
     sns.heatmap(corr_matrix, cmap='coolwarm', fmt=".2f")
     plt.title("Smaller Feature Correlation Heatmap", fontsize=12)
-    plt.savefig("data/smaller_correlation_heatmap.png", bbox_inches='tight')
-    print("Correlation heatmap saved to data/smaller_correlation_heatmap.png")
+    plt.savefig(f"data/smaller_correlation_heatmap{suffix}.png", bbox_inches='tight')
+    print(f"Correlation heatmap saved to data/smaller_correlation_heatmap{suffix}.png")
     #Intelij kept crashing so I am closing, hopefully that helps
     #didn't help, so I am making the figure smaller
     #still crashing so I am going to get rid of annotations

@@ -9,7 +9,7 @@ def load_data(path):
     df["isWeekend"] = df["isWeekend"].astype(int)
     return df
 
-def data_inspection(dataframe):
+def data_inspection(dataframe, stuff=''):
     #TODO REMOVE DEBUG STATMENTS
     #print("Dataframe Head:")
     #print(dataframe.head())
@@ -39,7 +39,7 @@ def data_inspection(dataframe):
         #print(removed_count)
 
     # Assuming 'df' is your DataFrame
-    dataframe_features_removed = remove_correlated_features(dataframe, threshold=0.9)
+    dataframe_features_removed = remove_correlated_features(dataframe, stuff, threshold=0.9)
     #TODO REMOVE DEBUG STATEMENTS
     #print("*******************************************************Dataframe Head:")
     #print(dataframe_features_removed.head())

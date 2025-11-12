@@ -5,8 +5,7 @@ from sklearn.model_selection import cross_val_score, KFold
 import numpy as np
 from sklearn.inspection import permutation_importance
 
-
-def cross_val_rfr(dataframe):
+def cross_val_rfr(dataframe, stuff=''):
     #call the rfr model from sklearn
     model = RandomForestRegressor(
         n_estimators=200,
@@ -37,11 +36,14 @@ def cross_val_rfr(dataframe):
         "MAE:": [np.mean(mae_scores)],
         "MAE Std Dev:": [np.std(mae_scores)]
     })
+
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
     #save cross_validation_info to csv
-    cross_validation_info.to_csv("data/cross_validation_info.csv", index=False)
+    cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
 
 
-def regularized_random_forest_CV(dataframe):
+def regularized_random_forest_CV(dataframe, stuff=''):
     #regularized random forest
     model = RandomForestRegressor(
         n_estimators=200,          # Number of trees in the forest
@@ -75,8 +77,10 @@ def regularized_random_forest_CV(dataframe):
         "MAE:": [np.mean(mae_scores)],
         "MAE Std Dev:": [np.std(mae_scores)]
     })
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
     #save cross_validation_info to csv
-    regularized_cross_validation_info.to_csv("data/regularized_cross_validation_info.csv", index=False)
+    regularized_cross_validation_info.to_csv(f"data/regularized_cross_validation_info{suffix}.csv", index=False)
 
 
     importances_list = []
@@ -98,9 +102,68 @@ def regularized_random_forest_CV(dataframe):
         "Feature": X.columns,
         "Importance": mean_importances
     }).sort_values(by="Importance", ascending=False)
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
+    feature_importance.to_csv(f"data/regularized_feature_importance_CV{suffix}.csv", index=False)
+    print(f"Feature importances saved to 'data/regularized_feature_importance_CV{suffix}.csv'.")
 
-    feature_importance.to_csv("data/regularized_feature_importance_CV.csv", index=False)
-    print("Feature importances saved to 'data/regularized_feature_importance_CV.csv'.")
+
+def regularized_rfr_CV_features_removed(dataframe):
+    #regularized random forest
+    model = RandomForestRegressor(
+        n_estimators=200,          # Number of trees in the forest
+        max_depth=10,              # Limit tree depth to prevent overfitting
+        min_samples_split=10,      # Require at least 10 samples to split a node
+        min_samples_leaf=4,        # Require at least 4 samples in each leaf node
+        max_features='sqrt',       # Each tree sees only a random subset of features
+        random_state=42,
+        n_jobs=-1
+    )
+
+    # Create k-fold cross-validator
+    kf = KFold(n_splits=5, shuffle=True, random_state=42)
+
+    # Compute R² scores across folds
+    X = dataframe.drop(columns=['healthRiskScore'])
+    y = dataframe['healthRiskScore']
+
+    importances_list = []
+
+    for train_idx, test_idx in kf.split(X):
+        X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
+        y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
+
+        # Fit model on current fold
+        model.fit(X_train, y_train)
+
+        #importances per fold
+        perm_importance = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=42)
+        importances_list.append(perm_importance.importances_mean)
+
+    #average importances across folds
+    mean_importances = np.mean(importances_list, axis=0)
+    feature_importance = pd.DataFrame({
+        "Feature": X.columns,
+        "Importance": mean_importances
+    }).sort_values(by="Importance", ascending=False)
+
+    #set threshold based on number of features
+    threshold = 1 / len(X.columns)
+    print(f"\nUsing importance threshold: {threshold:.4f}")
+
+    low_importance = feature_importance[feature_importance["Importance"] < threshold]
+
+    print(f"Removing {len(low_importance)} low-importance features: {list(low_importance['Feature'])}")
+
+    #drop low importance features
+    reduced_dataframe = dataframe.drop(columns=low_importance["Feature"].values)
+
+    #save
+    reduced_dataframe.to_csv("data/reduced_dataframe.csv", index=False)
+    print("Reduced dataframe saved to 'data/reduced_dataframe.csv'.")
+    new_filepath = "data/reduced_dataframe.csv"
+    stuff = "features_removed"
+    return new_filepath, stuff
 
 #Really slow and not worth it because the metrics don't really change
 # def regularized_random_forest_CV_more_trees(dataframe):
