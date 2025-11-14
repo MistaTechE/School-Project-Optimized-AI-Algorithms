@@ -113,12 +113,8 @@ def regularized_rfr_CV_features_removed(dataframe):
     #set threshold based on number of features if that results in lower threshold than 0.01
     if 1 / (len(X.columns) * 2) <= 0.01:
         threshold = 1 / (len(X.columns) * 2)
-        print("Threshhold = ")
-        print(threshold)
     else:
         threshold = 0.01
-        print("Threshhold = 0.01")
-        print(threshold)
     print(f"\nUsing importance threshold: {threshold:.4f}")
 
     low_importance = feature_importance[feature_importance["Importance"] < threshold]
