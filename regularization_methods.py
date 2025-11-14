@@ -110,8 +110,15 @@ def regularized_rfr_CV_features_removed(dataframe):
         "Importance": mean_importances
     }).sort_values(by="Importance", ascending=False)
 
-    #set threshold based on number of features
-    threshold = 1 / (len(X.columns) * 2)
+    #set threshold based on number of features if that results in lower threshold than 0.01
+    if 1 / (len(X.columns) * 2) <= 0.01:
+        threshold = 1 / (len(X.columns) * 2)
+        print("Threshhold = ")
+        print(threshold)
+    else:
+        threshold = 0.01
+        print("Threshhold = 0.01")
+        print(threshold)
     print(f"\nUsing importance threshold: {threshold:.4f}")
 
     low_importance = feature_importance[feature_importance["Importance"] < threshold]
@@ -121,10 +128,12 @@ def regularized_rfr_CV_features_removed(dataframe):
     #drop low importance features
     reduced_dataframe = dataframe.drop(columns=low_importance["Feature"].values)
 
-    #save
+    #save removed features
     reduced_dataframe.to_csv("data/reduced_dataframe.csv", index=False)
     print("Reduced dataframe saved to 'data/reduced_dataframe.csv'.")
     new_filepath = "data/reduced_dataframe.csv"
+
+    #return new dataframe and file name annotation
     stuff = "features_removed"
     return new_filepath, stuff
 
