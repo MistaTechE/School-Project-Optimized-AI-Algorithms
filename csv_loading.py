@@ -6,7 +6,8 @@ def load_data(path):
     #load csv as dataframe
     df = pd.read_csv(path)
     #fix true/false to 0 or 1
-    df["isWeekend"] = df["isWeekend"].astype(int)
+    if "isWeekend" in df.columns:
+        df["isWeekend"] = df["isWeekend"].astype(int)
     return df
 
 def data_inspection(dataframe, stuff=''):
