@@ -5,43 +5,6 @@ from sklearn.model_selection import cross_val_score, KFold
 import numpy as np
 from sklearn.inspection import permutation_importance
 
-def cross_val_rfr(dataframe, stuff=''):
-    #call the rfr model from sklearn
-    model = RandomForestRegressor(
-        n_estimators=200,
-        max_depth=None,
-        random_state=42,
-        n_jobs=-1
-    )
-
-    # Create k-fold cross-validator
-    kf = KFold(n_splits=5, shuffle=True, random_state=42)
-
-    # Compute R² scores across folds
-    X = dataframe.drop(columns=['healthRiskScore'])
-    y = dataframe['healthRiskScore']
-    scores = cross_val_score(model, X, y, cv=kf, scoring='r2')
-
-    print(f"Cross-validation R² scores: {scores}")
-    print(f"Mean R²: {np.mean(scores):.3f} | Std Dev: {np.std(scores):.3f}")
-
-    mae_scores = -cross_val_score(model, X, y, cv=kf, scoring='neg_mean_absolute_error')
-    print(f"Cross-validation MAE scores: {mae_scores}")
-    print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
-
-    #cross-validation info
-    cross_validation_info = pd.DataFrame({
-        "Mean R²": [np.mean(scores)],
-        "Std Dev:": [np.std(scores)],
-        "MAE:": [np.mean(mae_scores)],
-        "MAE Std Dev:": [np.std(mae_scores)]
-    })
-
-    #if stuff not null
-    suffix = f"_{stuff}" if stuff else ""
-    #save cross_validation_info to csv
-    cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
-
 
 def regularized_random_forest_CV(dataframe, stuff=''):
     #regularized random forest
