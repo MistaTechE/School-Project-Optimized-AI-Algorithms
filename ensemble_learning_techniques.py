@@ -2,12 +2,12 @@
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor, StackingRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, r2_score, import mean_squared_error
+from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error
 import pandas as pd
 from whole_main import whole_main
 import numpy as np
 
-
+#setting up test of different models with newer dataframe
 def use_multiple(new_filepath, stuff):
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     print("***** Starting ensemble methods *****")
@@ -15,8 +15,13 @@ def use_multiple(new_filepath, stuff):
 
 
 
-def residual_ensemble_rfr(X_train, y_train, X_test):
-    #first random forest
+def residual_ensemble_rfr(dataframe):
+    #train, test, split
+    X = dataframe.drop(columns=["healthRiskScore"])
+    y = dataframe["healthRiskScore"]
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+    #first random forest - model 1
     model1 = RandomForestRegressor(
         n_estimators=200,
         max_depth=10,
@@ -27,12 +32,11 @@ def residual_ensemble_rfr(X_train, y_train, X_test):
         n_jobs=-1
     )
     model1.fit(X_train, y_train)
-    preds1 = model1.predict(X_train)
 
-    # Compute residuals
-    residuals = y_train - preds1
+    #model 1 residuals
+    residuals = y_train - model1.predict(X_train)
 
-    #second random forest with residuals
+    #second random forest with residuals - model 2
     model2 = RandomForestRegressor(
         n_estimators=200,
         max_depth=10,
@@ -43,18 +47,43 @@ def residual_ensemble_rfr(X_train, y_train, X_test):
         n_jobs=-1
     )
     model2.fit(X_train, residuals)
-    residual_preds = model2.predict(X_test)
 
     #prediction = first model prediction on test + residual prediction
-    final_preds = model1.predict(X_test) + residual_preds
+    final_preds = model1.predict(X_test) + model2.predict(X_test)
 
-    return final_preds, model1, model2
+    #metrics
+    r2 = r2_score(y_test, final_preds)
+    mae = mean_absolute_error(y_test, final_preds)
+
+    metrics_df = pd.DataFrame({
+        "Model": ["Residual Ensemble"],
+        "R2": [r2],
+        "MAE": [mae]
+    })
+    metrics_df.to_csv("residual_ensemble_metrics.csv", index=False)
+
+    fi_df = pd.DataFrame({
+        "Feature": X.columns,
+        "Importance": model1.feature_importances_
+    }).sort_values("Importance", ascending=False)
+    fi_df.to_csv("residual_ensemble_feature_importance.csv", index=False)
+
+    #return final_preds, model1, model2
 
 
+def bagging_different_seeds(dataframe):
+    #different randome seeds
+    seeds = [64, 10, 2025, 7, 123]
 
-def bagging_different_seeds(X_train, y_train, X_test, seeds=[64, 10, 2025, 7, 123]):
+    #train, test, split
+    X = df.drop(columns=["healthRiskScore"])
+    y = df["healthRiskScore"]
+
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
     #set up to take predictions
     predictions = []
+    fi_list = []
     #use 5 different seeds to train 5 different models of rfr
     for seed in seeds:
         model = RandomForestRegressor(
@@ -67,10 +96,31 @@ def bagging_different_seeds(X_train, y_train, X_test, seeds=[64, 10, 2025, 7, 12
             n_jobs=-1
         )
         model.fit(X_train, y_train)
-        preds = model.predict(X_test)
-        predictions.append(preds)
+        predictions.append(model.predict(X_test))
+        fi_list.append(model.feature_importances_)
 
-    #aerage predictions across all models
-    averaged_preds = np.mean(predictions, axis=0)
-    return averaged_preds
+    #average predictions across all models
+    final_preds = np.mean(predictions, axis=0)
+
+    #metrics
+    r2 = r2_score(y_test, final_preds)
+    mae = mean_absolute_error(y_test, final_preds)
+
+    metrics_df = pd.DataFrame({
+        "Model": ["Bagging (Different Seeds)"],
+        "R2": [r2],
+        "MAE": [mae]
+    })
+    metrics_df.to_csv("bagging_metrics.csv", index=False)
+
+    #feature importance averaged across models
+    mean_fi = np.mean(fi_list, axis=0)
+
+    fi_df = pd.DataFrame({
+        "Feature": X.columns,
+        "Importance": mean_fi
+    }).sort_values("Importance", ascending=False)
+    fi_df.to_csv("bagging_feature_importance.csv", index=False)
+
+    #return final_preds
 
