@@ -12,7 +12,6 @@ def main():
 
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
-    # Example usage:
     popup()
     dataframe = whole_main(filepath)
     print("### Removing Low Importance Features ###")
