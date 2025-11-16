@@ -35,7 +35,7 @@ def whole_main(filepath, stuff=''):
     #TODO ADD STUFF INSIDE RESIDUAL
     residual_ensemble_rfr(dataframe, stuff)
     print("###Random Forest using different seeds for five models")
-    bagging_different_seeds(dataframe)
+    bagging_different_seeds(dataframe, stuff)
     print()
     print("Mahalo Nui Loa for using the Urban Air Quality and Health Risk Prediction Program")
     print()
