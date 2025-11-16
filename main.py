@@ -2,9 +2,14 @@
 from whole_main import whole_main
 from regularization_methods import regularized_rfr_CV_features_removed
 from pop_up import popup
+from datetime import datetime
 
 #entry point for program to run
 def main():
+    #start time
+    start_time = datetime.now()
+    print("Program started at:", start_time)
+
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     # Example usage:
@@ -16,6 +21,15 @@ def main():
     print("")
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     new_dataframe = whole_main(new_filepath, stuff)
+
+
+    #end time
+    end_time = datetime.now()
+    print("Program finished at:", end_time)
+
+    #print elapsed time
+    elapsed = end_time - start_time
+    print("Elapsed time:", elapsed)
 
 
 if __name__ == "__main__":

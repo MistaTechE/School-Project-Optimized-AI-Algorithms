@@ -10,7 +10,7 @@ def popup(minutes=5):
 
     #message
     #TODO Time program and enter how much time it takes here
-    message = f"Warning: This program may take approximately X minutes. Please be patient."
+    message = f"Warning: This program may take up to 5 minutes. Please be patient."
 
     #show popup
     messagebox.showinfo(message)
