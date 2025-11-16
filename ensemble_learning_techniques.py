@@ -1,21 +1,11 @@
 #ensemble_learning_techniques.py
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor, StackingRegressor
-from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error
+from sklearn.metrics import mean_absolute_error, r2_score
 import pandas as pd
-from whole_main import whole_main
 import numpy as np
 
-#setting up test of different models with newer dataframe
-def use_multiple(new_filepath, stuff):
-    print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
-    print("***** Starting ensemble methods *****")
-    new_dataframe = whole_main(new_filepath, stuff)
-
-
-
-def residual_ensemble_rfr(dataframe):
+def residual_ensemble_rfr(dataframe, stuff=''):
     #train, test, split
     X = dataframe.drop(columns=["healthRiskScore"])
     y = dataframe["healthRiskScore"]
@@ -60,24 +50,31 @@ def residual_ensemble_rfr(dataframe):
         "R2": [r2],
         "MAE": [mae]
     })
-    metrics_df.to_csv("residual_ensemble_metrics.csv", index=False)
+
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
+
+    metrics_df.to_csv(f"residual_ensemble_metrics{suffix}.csv", index=False)
 
     fi_df = pd.DataFrame({
         "Feature": X.columns,
         "Importance": model1.feature_importances_
     }).sort_values("Importance", ascending=False)
-    fi_df.to_csv("residual_ensemble_feature_importance.csv", index=False)
-
-    #return final_preds, model1, model2
+    fi_df.to_csv(f"residual_ensemble_feature_importance{suffix}.csv", index=False)
 
 
-def bagging_different_seeds(dataframe):
+    print(f"Mean Absolute Error (MAE): {mae:.3f}")
+    print(f"R² Score: {r2:.3f}")
+    print(f"Feature importances saved to 'data/residual_ensemble_feature_importance{suffix}.csv'.")
+
+
+def bagging_different_seeds(dataframe, stuff=''):
     #different randome seeds
     seeds = [64, 10, 2025, 7, 123]
 
     #train, test, split
-    X = df.drop(columns=["healthRiskScore"])
-    y = df["healthRiskScore"]
+    X = dataframe.drop(columns=["healthRiskScore"])
+    y = dataframe["healthRiskScore"]
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
@@ -111,7 +108,11 @@ def bagging_different_seeds(dataframe):
         "R2": [r2],
         "MAE": [mae]
     })
-    metrics_df.to_csv("bagging_metrics.csv", index=False)
+
+    #if stuff not null
+    suffix = f"_{stuff}" if stuff else ""
+
+    metrics_df.to_csv(f"bagging_metrics{suffix}.csv", index=False)
 
     #feature importance averaged across models
     mean_fi = np.mean(fi_list, axis=0)
@@ -120,7 +121,10 @@ def bagging_different_seeds(dataframe):
         "Feature": X.columns,
         "Importance": mean_fi
     }).sort_values("Importance", ascending=False)
-    fi_df.to_csv("bagging_feature_importance.csv", index=False)
+    fi_df.to_csv(f"bagging_feature_importance{suffix}.csv", index=False)
 
-    #return final_preds
+    print(f"Mean Absolute Error (MAE): {mae:.3f}")
+    print(f"R² Score: {r2:.3f}")
+    print(f"Feature importances saved to 'data/bagging_feature_importance{suffix}.csv'.")
+
 

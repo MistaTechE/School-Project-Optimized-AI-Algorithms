@@ -59,7 +59,7 @@ def regularized_random_forest_CV(dataframe, stuff=''):
         perm_importance = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=42)
         importances_list.append(perm_importance.importances_mean)
 
-    # Average importances across folds
+    #average importances across folds
     mean_importances = np.mean(importances_list, axis=0)
     feature_importance = pd.DataFrame({
         "Feature": X.columns,
@@ -83,10 +83,10 @@ def regularized_rfr_CV_features_removed(dataframe):
         n_jobs=-1
     )
 
-    # Create k-fold cross-validator
+    #create k-fold cross-validator
     kf = KFold(n_splits=5, shuffle=True, random_state=42)
 
-    # Compute R² scores across folds
+    #R² scores across folds
     X = dataframe.drop(columns=['healthRiskScore'])
     y = dataframe['healthRiskScore']
 
@@ -96,7 +96,7 @@ def regularized_rfr_CV_features_removed(dataframe):
         X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
         y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
-        # Fit model on current fold
+        #fit model on current fold
         model.fit(X_train, y_train)
 
         #importances per fold
