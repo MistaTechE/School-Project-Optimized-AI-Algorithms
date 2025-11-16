@@ -54,13 +54,13 @@ def residual_ensemble_rfr(dataframe, stuff=''):
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""
 
-    metrics_df.to_csv(f"residual_ensemble_metrics{suffix}.csv", index=False)
+    metrics_df.to_csv(f"data/residual_ensemble_metrics{suffix}.csv", index=False)
 
     fi_df = pd.DataFrame({
         "Feature": X.columns,
         "Importance": model1.feature_importances_
     }).sort_values("Importance", ascending=False)
-    fi_df.to_csv(f"residual_ensemble_feature_importance{suffix}.csv", index=False)
+    fi_df.to_csv(f"data/residual_ensemble_feature_importance{suffix}.csv", index=False)
 
 
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
@@ -112,7 +112,7 @@ def bagging_different_seeds(dataframe, stuff=''):
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""
 
-    metrics_df.to_csv(f"bagging_metrics{suffix}.csv", index=False)
+    metrics_df.to_csv(f"data/bagging_metrics{suffix}.csv", index=False)
 
     #feature importance averaged across models
     mean_fi = np.mean(fi_list, axis=0)
@@ -121,7 +121,7 @@ def bagging_different_seeds(dataframe, stuff=''):
         "Feature": X.columns,
         "Importance": mean_fi
     }).sort_values("Importance", ascending=False)
-    fi_df.to_csv(f"bagging_feature_importance{suffix}.csv", index=False)
+    fi_df.to_csv(f"data/bagging_feature_importance{suffix}.csv", index=False)
 
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
     print(f"R² Score: {r2:.3f}")
