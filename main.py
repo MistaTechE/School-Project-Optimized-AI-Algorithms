@@ -4,6 +4,7 @@ from regularization_methods import regularized_rfr_CV_features_removed
 from pop_up import popup
 from datetime import datetime
 
+
 #entry point for program to run
 def main():
     #start time
@@ -13,6 +14,7 @@ def main():
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     popup()
+
     dataframe = whole_main(filepath)
     print("### Removing Low Importance Features ###")
     new_filepath, stuff = regularized_rfr_CV_features_removed(dataframe)
@@ -29,6 +31,12 @@ def main():
     #print elapsed time
     elapsed = end_time - start_time
     print("Elapsed time:", elapsed)
+
+    # Example usage:
+    folder_path = "data"  # folder containing your CSV files
+    combined_df = combine_csvs_to_dataframe(folder_path)
+    print(combined_df.head())
+    print(combined_df.tail())
 
 
 if __name__ == "__main__":
