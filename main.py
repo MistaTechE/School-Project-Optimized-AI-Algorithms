@@ -1,11 +1,14 @@
 #main.py
 from whole_main import whole_main
 from regularization_methods import regularized_rfr_CV_features_removed
+from pop_up import popup
 
-# Entry Point for program to run
+#entry point for program to run
 def main():
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
+    # Example usage:
+    popup()
     dataframe = whole_main(filepath)
     print("### Removing Low Importance Features ###")
     new_filepath, stuff = regularized_rfr_CV_features_removed(dataframe)
