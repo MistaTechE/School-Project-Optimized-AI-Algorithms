@@ -37,10 +37,11 @@ def combine_csvs_to_dataframe(folder_path, file_pattern="*.csv"):
     # Convert the dict of dicts into a DataFrame
     combined_df = pd.DataFrame.from_dict(combined_dict, orient="index")
 
-    combined_df.index.name = "CSV_File"
+    combined_df.index.name = "CSV_File_NAME"
     combined_df.reset_index(inplace=True)
 
-    # Sort by last_modified
-    combined_df.sort_values("last_modified", inplace=True)
+    #drop rows without R2 and sort by last_modified
+    combined_df = combined_df.dropna(subset=["R2"])
+    combined_df.sort_values("last_modified", ascending=False, inplace=True)
 
     return combined_df

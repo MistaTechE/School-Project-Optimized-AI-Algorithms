@@ -39,7 +39,7 @@ def main():
     combined_df = combine_csvs_to_dataframe(folder_path)
     print(combined_df.head())
     print(combined_df.tail())
-    combined_df.to_csv(f"data/_ALL_csv_data_combined.csv", index=False)
+    combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
 
 
 if __name__ == "__main__":
