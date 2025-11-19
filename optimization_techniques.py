@@ -84,6 +84,7 @@ def cross_val_rfr(dataframe, stuff=''):
 
     #info to CSV
     cross_validation_info = pd.DataFrame({
+        "Model": ["RandomizedSearchCV"],
         "Best Params": [best_params],
         "Best CV R²": [best_score],
         "Mean MAE": [mae_scores.mean()],

@@ -35,6 +35,7 @@ def regularized_random_forest_CV(dataframe, stuff=''):
 
     #cross-validation info
     regularized_cross_validation_info = pd.DataFrame({
+        "Model": ["Regularized random forest with CV"],
         "Mean R²": [np.mean(scores)],
         "Std Dev:": [np.std(scores)],
         "MAE:": [np.mean(mae_scores)],
@@ -100,6 +101,7 @@ def regularized_random_forest_CV_recs(dataframe, stuff=''):
 
     #cross-validation info
     regularized_cross_validation_info = pd.DataFrame({
+        "Model": ["Regularized random forest with CV after using RandomizedSearchCV recs"]
         "Mean R²": [np.mean(scores)],
         "Std Dev:": [np.std(scores)],
         "MAE:": [np.mean(mae_scores)],

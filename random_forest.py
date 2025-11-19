@@ -31,6 +31,7 @@ def rfr(X_train, y_train, X_test, y_test, features, stuff=''):
 
     #save results
     r2_mae_results = pd.DataFrame({
+        "Model": ["First Random Forest"],
         "Mean Absolute Error (MAE)": [mae],
         "R² Score": [r2]
     })

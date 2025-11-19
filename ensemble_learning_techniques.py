@@ -13,13 +13,6 @@ def residual_ensemble_rfr(dataframe, stuff=''):
 
     #first random forest - model 1
     model1 = RandomForestRegressor(
-        # n_estimators=200,
-        # max_depth=10,
-        # min_samples_split=10,
-        # min_samples_leaf=4,
-        # max_features='sqrt',
-        # random_state=42,
-        # n_jobs=-1
         n_estimators=413,
         max_depth=14,
         min_samples_split=5,
@@ -36,13 +29,6 @@ def residual_ensemble_rfr(dataframe, stuff=''):
 
     #second random forest with residuals - model 2
     model2 = RandomForestRegressor(
-        # n_estimators=200,
-        # max_depth=10,
-        # min_samples_split=10,
-        # min_samples_leaf=4,
-        # max_features='sqrt',
-        # random_state=43,  #different seed
-        # n_jobs=-1
         n_estimators=413,
         max_depth=14,
         min_samples_split=5,
@@ -99,13 +85,6 @@ def bagging_different_seeds(dataframe, stuff=''):
     #use 5 different seeds to train 5 different models of rfr
     for seed in seeds:
         model = RandomForestRegressor(
-            # n_estimators=200,
-            # max_depth=10,
-            # min_samples_split=10,
-            # min_samples_leaf=4,
-            # max_features='sqrt',
-            # random_state=seed,
-            # n_jobs=-1
             n_estimators=413,
             max_depth=14,
             min_samples_split=5,
