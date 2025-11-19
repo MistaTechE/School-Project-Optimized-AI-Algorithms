@@ -18,10 +18,10 @@ def regularized_random_forest_CV(dataframe, stuff=''):
         n_jobs=-1
     )
 
-    # Create k-fold cross-validator
+    #k-fold cross-validator
     kf = KFold(n_splits=5, shuffle=True, random_state=42)
 
-    # Compute R² scores across folds
+    #R² scores across folds
     X = dataframe.drop(columns=['healthRiskScore'])
     y = dataframe['healthRiskScore']
     scores = cross_val_score(model, X, y, cv=kf, scoring='r2')
@@ -52,7 +52,7 @@ def regularized_random_forest_CV(dataframe, stuff=''):
         X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
         y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
-        # Fit model on current fold
+        #fit model on current fold
         model.fit(X_train, y_train)
 
         #importances per fold
@@ -83,10 +83,10 @@ def regularized_random_forest_CV_recs(dataframe, stuff=''):
         n_jobs=-1
     )
 
-    # Create k-fold cross-validator
+    #k-fold cross-validator
     kf = KFold(n_splits=5, shuffle=True, random_state=42)
 
-    # Compute R² scores across folds
+    #R² scores across folds
     X = dataframe.drop(columns=['healthRiskScore'])
     y = dataframe['healthRiskScore']
     scores = cross_val_score(model, X, y, cv=kf, scoring='r2')
@@ -117,7 +117,7 @@ def regularized_random_forest_CV_recs(dataframe, stuff=''):
         X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
         y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
-        # Fit model on current fold
+        #fit model on current fold
         model.fit(X_train, y_train)
 
         #importances per fold

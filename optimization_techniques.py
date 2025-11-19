@@ -33,7 +33,7 @@ def remove_correlated_features(dataframe, stuff='', threshold=0.9):
         np.triu(np.ones(corr_matrix.shape), k=1).astype(bool)
     )
 
-    # Find columns with correlation higher than threshold
+    #columns with correlation higher than threshold
     to_drop = [column for column in upper.columns if any(upper[column] > threshold)]
 
     print(f"Removing {len(to_drop)} highly correlated features: {to_drop}")
@@ -41,10 +41,71 @@ def remove_correlated_features(dataframe, stuff='', threshold=0.9):
     return dataframe
 
 
+def cross_val_rfr(dataframe, stuff=''):
+    X = dataframe.drop(columns=['healthRiskScore'])
+    y = dataframe['healthRiskScore']
+
+    #hyperparameter optimization
+    param_dist = {
+        'n_estimators': randint(100, 500),
+        'max_depth': randint(3, 15),
+        'min_samples_split': randint(2, 10),
+        'min_samples_leaf': randint(1, 5),
+        'max_features': ['sqrt', 'log2', None]
+    }
+
+    base_model = RandomForestRegressor(random_state=42, n_jobs=-1)
+
+    kf = KFold(n_splits=5, shuffle=True, random_state=42)
+
+    #RandomizedSearchCV for hyperparameter optimization
+    rand_search = RandomizedSearchCV(
+        estimator=base_model,
+        param_distributions=param_dist,
+        n_iter=10,
+        cv=kf,
+        scoring='r2',
+        n_jobs=-1,
+        random_state=42,
+        verbose=1
+    )
+
+    rand_search.fit(X, y)
+
+    #best model and predictions
+    best_model = rand_search.best_estimator_
+    best_params = rand_search.best_params_
+    best_score = rand_search.best_score_
+
+    #scores
+    mae_scores = -cross_val_score(
+        best_model, X, y, cv=kf, scoring='neg_mean_absolute_error', n_jobs=-1
+    )
+
+    #info to CSV
+    cross_validation_info = pd.DataFrame({
+        "Best Params": [best_params],
+        "Best CV R²": [best_score],
+        "Mean MAE": [mae_scores.mean()],
+        "MAE Std Dev": [mae_scores.std()]
+    })
+
+    suffix = f"_{stuff}" if stuff else ""
+    cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
+
+    #print metrics
+    print("Best Hyperparameters found:", best_params)
+    print(f"Best CV R²: {best_score:.3f}")
+    print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
+
+    #best model for later use
+    #return best_model
 
 
 
-#
+
+
+#OLD STUFF
 # def cross_val_rfr(dataframe, stuff=''):
 #     #call the rfr model from sklearn
 #     model = RandomForestRegressor(
@@ -81,91 +142,4 @@ def remove_correlated_features(dataframe, stuff='', threshold=0.9):
 #     suffix = f"_{stuff}" if stuff else ""
 #     #save cross_validation_info to csv
 #     cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
-
-def cross_val_rfr(dataframe, stuff=''):
-
-    # --------------------------
-    # Prepare data
-    # --------------------------
-    X = dataframe.drop(columns=['healthRiskScore'])
-    y = dataframe['healthRiskScore']
-
-    # --------------------------
-    # Original model (kept for reference)
-    # --------------------------
-    # model = RandomForestRegressor(
-    #     n_estimators=200,
-    #     max_depth=None,
-    #     random_state=42,
-    #     n_jobs=-1
-    # )
-
-    # --------------------------
-    # New: Hyperparameter optimization setup
-    # --------------------------
-    param_dist = {
-        'n_estimators': randint(100, 500),
-        'max_depth': randint(3, 15),
-        'min_samples_split': randint(2, 10),
-        'min_samples_leaf': randint(1, 5),
-        'max_features': ['sqrt', 'log2', None]
-    }
-
-    base_model = RandomForestRegressor(random_state=42, n_jobs=-1)
-
-    kf = KFold(n_splits=5, shuffle=True, random_state=42)
-
-    # --------------------------
-    # RandomizedSearchCV for hyperparameter optimization
-    # --------------------------
-    rand_search = RandomizedSearchCV(
-        estimator=base_model,
-        param_distributions=param_dist,
-        n_iter=10,               # number of random combinations to try
-        cv=kf,                   # 5-fold cross-validation
-        scoring='r2',
-        n_jobs=-1,
-        random_state=42,
-        verbose=1
-    )
-
-    # Fit on the data
-    rand_search.fit(X, y)
-
-    # --------------------------
-    # Extract best model and predictions
-    # --------------------------
-    best_model = rand_search.best_estimator_
-    best_params = rand_search.best_params_
-    best_score = rand_search.best_score_
-
-    # Evaluate MAE using cross_val_score
-    mae_scores = -cross_val_score(
-        best_model, X, y, cv=kf, scoring='neg_mean_absolute_error', n_jobs=-1
-    )
-
-    # --------------------------
-    # Save cross-validation info to CSV
-    # --------------------------
-    cross_validation_info = pd.DataFrame({
-        "Best Params": [best_params],
-        "Best CV R²": [best_score],
-        "Mean MAE": [mae_scores.mean()],
-        "MAE Std Dev": [mae_scores.std()]
-    })
-
-    suffix = f"_{stuff}" if stuff else ""
-    cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
-
-    # --------------------------
-    # Print metrics
-    # --------------------------
-    print("Best Hyperparameters found:", best_params)
-    print(f"Best CV R²: {best_score:.3f}")
-    print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
-
-    # --------------------------
-    # Return best model for later use
-    # --------------------------
-    return best_model
 

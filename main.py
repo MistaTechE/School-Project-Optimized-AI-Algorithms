@@ -34,8 +34,8 @@ def main():
     elapsed = end_time - start_time
     print("Elapsed time:", elapsed)
 
-    # Example usage:
-    folder_path = "data"  # folder containing your CSV files
+    #combining csv data so it’s easier to compare R2 and MAE
+    folder_path = "data"
     combined_df = combine_csvs_to_dataframe(folder_path)
     print(combined_df.head())
     print(combined_df.tail())
