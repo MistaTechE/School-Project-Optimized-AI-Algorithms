@@ -7,7 +7,6 @@ from regularization_methods import regularized_random_forest_CV, regularized_ran
 from ensemble_learning_techniques import residual_ensemble_rfr, bagging_different_seeds
 
 def whole_main(filepath, stuff=''):
-    #TODO need to fix path because this only works on this machine
     #load csv
     print("###Loading Data:")
     df = load_data(filepath)
@@ -34,7 +33,6 @@ def whole_main(filepath, stuff=''):
     #regularized_random_forest_CV_larger_leaf_node(dataframe)
     print("***** Starting ensemble methods *****")
     print("###Residual Ensemble Random Forest")
-    #TODO ADD STUFF INSIDE RESIDUAL
     residual_ensemble_rfr(dataframe, stuff)
     print("###Random Forest using different seeds for five models")
     bagging_different_seeds(dataframe, stuff)
