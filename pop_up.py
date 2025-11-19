@@ -28,7 +28,7 @@ def popup():
                       height=180 - 2*border_width*len(rainbow_colors))
 
     #message
-    message = f"Warning: This program may take up to 5 minutes.\nPlease be patient.\nClick OK to proceed."
+    message = f"Warning: This program may take up to 10 minutes.\nPlease be patient.\nClick OK to proceed."
     label = tk.Label(inner_frame, text=message, font=("Helvetica", 12), justify="center", bg="white")
     label.pack(expand=True, pady=10)
 
