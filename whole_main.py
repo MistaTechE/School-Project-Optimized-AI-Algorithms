@@ -3,7 +3,7 @@ from random_forest import rfr
 from csv_loading import load_data, data_inspection
 from define_target_features import define_model
 from optimization_techniques import cross_val_rfr
-from regularization_methods import regularized_random_forest_CV  #, regularized_random_forest_CV_larger_leaf_node, regularized_random_forest_CV_more_trees
+from regularization_methods import regularized_random_forest_CV, regularized_random_forest_CV_recs  #, regularized_random_forest_CV_larger_leaf_node, regularized_random_forest_CV_more_trees
 from ensemble_learning_techniques import residual_ensemble_rfr, bagging_different_seeds
 
 def whole_main(filepath, stuff=''):
@@ -26,6 +26,8 @@ def whole_main(filepath, stuff=''):
     print("***** Starting Regularization methods *****")
     print("###Regularized Random Forest with CV")
     regularized_random_forest_CV(dataframe, stuff)
+    print("###Optimizaing Random Forest using recs from prior CV")
+    regularized_random_forest_CV_recs(dataframe, stuff)
     #print("### More Trees RRF with CV")
     #regularized_random_forest_CV_more_trees(dataframe)
     #print("### Larger leaf nodes")

@@ -40,12 +40,8 @@ def combine_csvs_to_dataframe(folder_path, file_pattern="*.csv"):
     combined_df.index.name = "CSV_File_NAME"
     combined_df.reset_index(inplace=True)
 
-    # #drop rows without R2 or MAE and sort by last_modified
-    # combined_df = combined_df.dropna(subset=["R2"])
-    # combined_df.sort_values("last_modified", ascending=False, inplace=True)
-
     #drop rows without R2 or MAE and sort by last_modified
-    combined_df = combined_df[combined_df["R2"].notna() | combined_df["Mean Absolute Error (MAE)"].notna()]
+    combined_df = combined_df[combined_df["R2"].notna() | combined_df["Mean Absolute Error (MAE)"].notna() | combined_df["Mean R²"].notna()]
     combined_df.sort_values("last_modified", ascending=False, inplace=True)
 
     #drop columns that are empty in every row
