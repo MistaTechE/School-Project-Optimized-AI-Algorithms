@@ -1,2 +1,2 @@
-Best Params,Best CV R²,Mean MAE,MAE Std Dev
-"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.9769592755883488,0.07700543290368697,0.0062423565048487
+Model,Best Params,Best CV R²,R² Score/Mean R²,Mean MAE,MAE Std Dev
+RandomizedSearchCV,"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.976959275588349,0.976959275588349,0.07700543290368697,0.006242356504848778

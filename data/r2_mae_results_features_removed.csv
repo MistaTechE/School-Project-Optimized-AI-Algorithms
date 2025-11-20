@@ -1,2 +1,2 @@
-Mean Absolute Error (MAE),R² Score
-0.08362600000000033,0.9717589608344585
+Model,Mean Absolute Error (MAE),R² Score/Mean R²
+First Random Forest,0.08362600000000046,0.9717589608344585

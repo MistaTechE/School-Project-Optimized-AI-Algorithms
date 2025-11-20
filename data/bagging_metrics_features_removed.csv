@@ -1,2 +1,2 @@
-Model,R2,MAE
-Bagging (Different Seeds),0.9679047553725023,0.09442090663830383
+Model,R² Score/Mean R²,MAE
+Bagging (Different Seeds),0.9782947233442878,0.07838893125012718
