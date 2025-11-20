@@ -28,6 +28,8 @@ def main():
 
     #end time
     end_time = datetime.now()
+    print()
+    print()
     print("Program finished at:", end_time)
 
     #print elapsed time

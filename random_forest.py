@@ -2,8 +2,7 @@
 from sklearn.ensemble import RandomForestRegressor
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, r2_score
-from sklearn.model_selection import cross_val_score, KFold
-import numpy as np
+
 
 def rfr(X_train, y_train, X_test, y_test, features, stuff=''):
     #call the rfr model from sklearn

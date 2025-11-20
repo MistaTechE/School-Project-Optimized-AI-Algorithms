@@ -69,7 +69,7 @@ def regularized_random_forest_CV(dataframe, stuff=''):
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""
     feature_importance.to_csv(f"data/regularized_feature_importance_CV{suffix}.csv", index=False)
-    print(f"Feature importances saved to 'data/regularized_feature_importance_CV{suffix}.csv'.")
+    #print(f"Feature importances saved to 'data/regularized_feature_importance_CV{suffix}.csv'.")
 
 
 def regularized_random_forest_CV_recs(dataframe, stuff=''):
@@ -110,7 +110,7 @@ def regularized_random_forest_CV_recs(dataframe, stuff=''):
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""
     #save cross_validation_info to csv
-    regularized_cross_validation_info.to_csv(f"data/regularized_cross_validation_recs_info{suffix}.csv", index=False)
+    #regularized_cross_validation_info.to_csv(f"data/regularized_cross_validation_recs_info{suffix}.csv", index=False)
 
 
     importances_list = []
@@ -135,7 +135,7 @@ def regularized_random_forest_CV_recs(dataframe, stuff=''):
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""
     feature_importance.to_csv(f"data/regularized_feature_importance_CV_recs{suffix}.csv", index=False)
-    print(f"Feature importances saved to 'data/regularized_feature_importance_CV_recs{suffix}.csv'.")
+    #print(f"Feature importances saved to 'data/regularized_feature_importance_CV_recs{suffix}.csv'.")
 
 
 def regularized_rfr_CV_features_removed(dataframe):
@@ -193,7 +193,7 @@ def regularized_rfr_CV_features_removed(dataframe):
 
     #save removed features
     reduced_dataframe.to_csv("data/reduced_dataframe.csv", index=False)
-    print("Reduced dataframe saved to 'data/reduced_dataframe.csv'.")
+    #print("Reduced dataframe saved to 'data/reduced_dataframe.csv'.")
     new_filepath = "data/reduced_dataframe.csv"
 
     #return new dataframe and file name annotation

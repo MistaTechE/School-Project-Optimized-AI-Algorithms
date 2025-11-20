@@ -22,7 +22,7 @@ def remove_correlated_features(dataframe, stuff='', threshold=0.9):
     sns.heatmap(corr_matrix, cmap='coolwarm', fmt=".2f")
     plt.title("Smaller Feature Correlation Heatmap", fontsize=12)
     plt.savefig(f"data/smaller_correlation_heatmap{suffix}.png", bbox_inches='tight')
-    print(f"Correlation heatmap saved to data/smaller_correlation_heatmap{suffix}.png")
+    #print(f"Correlation heatmap saved to data/smaller_correlation_heatmap{suffix}.png")
     #Intelij kept crashing so I am closing, hopefully that helps
     #didn't help, so I am making the figure smaller
     #still crashing so I am going to get rid of annotations

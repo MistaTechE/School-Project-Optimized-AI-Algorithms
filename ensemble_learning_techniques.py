@@ -66,7 +66,7 @@ def residual_ensemble_rfr(dataframe, stuff=''):
 
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
     print(f"R² Score: {r2:.3f}")
-    print(f"Feature importances saved to 'data/residual_ensemble_feature_importance{suffix}.csv'.")
+    #print(f"Feature importances saved to 'data/residual_ensemble_feature_importance{suffix}.csv'.")
 
 
 def bagging_different_seeds(dataframe, stuff=''):
@@ -126,6 +126,6 @@ def bagging_different_seeds(dataframe, stuff=''):
 
     print(f"Mean Absolute Error (MAE): {mae:.3f}")
     print(f"R² Score: {r2:.3f}")
-    print(f"Feature importances saved to 'data/bagging_feature_importance{suffix}.csv'.")
+    #print(f"Feature importances saved to 'data/bagging_feature_importance{suffix}.csv'.")
 
 
