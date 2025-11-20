@@ -48,7 +48,7 @@ def residual_ensemble_rfr(dataframe, stuff=''):
 
     metrics_df = pd.DataFrame({
         "Model": ["Residual Ensemble"],
-        "R2": [r2],
+        "R² Score/Mean R²": [r2],
         "MAE": [mae]
     })
 
@@ -106,7 +106,7 @@ def bagging_different_seeds(dataframe, stuff=''):
 
     metrics_df = pd.DataFrame({
         "Model": ["Bagging (Different Seeds)"],
-        "R2": [r2],
+        "R² Score/Mean R²": [r2],
         "MAE": [mae]
     })
 

@@ -33,7 +33,7 @@ def rfr(X_train, y_train, X_test, y_test, features, stuff=''):
     r2_mae_results = pd.DataFrame({
         "Model": ["First Random Forest"],
         "Mean Absolute Error (MAE)": [mae],
-        "R² Score": [r2]
+        "R² Score/Mean R²": [r2]
     })
     #if stuff not null
     suffix = f"_{stuff}" if stuff else ""

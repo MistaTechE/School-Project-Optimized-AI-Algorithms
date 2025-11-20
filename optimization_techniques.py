@@ -87,6 +87,7 @@ def cross_val_rfr(dataframe, stuff=''):
         "Model": ["RandomizedSearchCV"],
         "Best Params": [best_params],
         "Best CV R²": [best_score],
+        "R² Score/Mean R²": [best_score],
         "Mean MAE": [mae_scores.mean()],
         "MAE Std Dev": [mae_scores.std()]
     })

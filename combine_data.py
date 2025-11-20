@@ -31,7 +31,21 @@ def combine_csvs_to_dataframe(folder_path, file_pattern="*.csv"):
     combined_df.reset_index(inplace=True)
 
     #drop rows without R2 or MAE and sort by last_modified
-    combined_df = combined_df[combined_df["R2"].notna() | combined_df["Mean Absolute Error (MAE)"].notna() | combined_df["Mean R²"].notna() | combined_df["Mean MAE"].notna() | combined_df["R² Score"].notna() | combined_df["Best CV R²"].notna()]
+    #combined_df = combined_df[combined_df["Mean Absolute Error (MAE)"].notna() | combined_df["Mean R²"].notna() | combined_df["Mean MAE"].notna() | combined_df["R² Score"].notna() | combined_df["Best CV R²"].notna() | combined_df["R² Score/Mean R²"].notna()] #combined_df["R2"].notna() |
+    #combined_df.sort_values("last_modified", ascending=False, inplace=True)
+
+    columns_to_check = [
+        "Mean Absolute Error (MAE)",
+        "Mean R²",
+        "Mean MAE",
+        "R² Score",
+        "Best CV R²",
+        "R² Score/Mean R²"
+    ]
+
+    existing_cols = [c for c in columns_to_check if c in combined_df.columns]
+
+    combined_df = combined_df[combined_df[existing_cols].notna().any(axis=1)]
     combined_df.sort_values("last_modified", ascending=False, inplace=True)
 
     #drop columns that are empty in every row
