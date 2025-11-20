@@ -1,13 +1,15 @@
-CSV_File_NAME,last_modified,Model,R2,MAE,Mean Absolute Error (MAE),R² Score,Mean R²,Std Dev:,MAE:,MAE Std Dev:
-bagging_metrics_features_removed,2025-11-18 23:05:52.153935,Bagging (Different Seeds),0.9679047553725024,0.0944209066383038,,,,,,
-residual_ensemble_metrics_features_removed,2025-11-18 23:05:50.060414,Residual Ensemble,0.977816993014082,0.0796414204458258,,,,,,
-regularized_cross_validation_recs_info_features_removed,2025-11-18 23:04:54.122671,,,,,,0.976959275588349,0.0019435971369126,0.077005432903687,0.0062423565048487
-regularized_cross_validation_info_features_removed,2025-11-18 23:04:15.388237,,,,,,0.9669891987962445,0.0038238805102572,0.0908179111267681,0.0074034981149647
-r2_mae_results_features_removed,2025-11-18 23:03:50.357004,,,,0.0836260000000003,0.9717589608344585,,,,
-bagging_metrics,2025-11-18 23:00:54.200751,Bagging (Different Seeds),0.9619187825582216,0.0994676823611405,,,,,,
-residual_ensemble_metrics,2025-11-18 23:00:51.966443,Residual Ensemble,0.9754504228137176,0.0818376765598401,,,,,,
-regularized_cross_validation_recs_info,2025-11-18 22:58:12.653878,,,,,,0.9767646871815756,0.0026058857680196,0.0780045305348408,0.0069954711763357
-regularized_cross_validation_info,2025-11-18 22:56:38.950791,,,,,,0.9654689832969254,0.0045304542886047,0.0937490476216181,0.0085192471134265
-r2_mae_results,2025-11-18 22:56:03.888302,,,,0.0823944999999994,0.9740394069938598,,,,
-regularized_cross_validation_info_larger_leaf,2025-11-11 16:17:48.610582,,,,,,0.9443529677775104,0.006872043044413,0.1176629416672296,0.0114558362660137
-regularized_cross_validation_info_more_trees,2025-11-11 16:12:07.380035,,,,,,0.9657234862997596,0.0046222257987493,0.0928071616912362,0.009069807714018
+CSV_File_NAME,last_modified,Model,R² Score/Mean R²,MAE,Best Params,Best CV R²,Mean MAE,MAE Std Dev,Mean Absolute Error (MAE),Std Dev:,MAE:,MAE Std Dev:,Mean R²
+bagging_metrics_features_removed,2025-11-19 20:35:09.473019,Bagging (Different Seeds),0.9782947233442878,0.0783889312501271,,,,,,,,,
+residual_ensemble_metrics_features_removed,2025-11-19 20:35:05.379478,Residual Ensemble,0.9811301437277636,0.0724635615131601,,,,,,,,,
+regularized_cross_validation_recs_info_features_removed,2025-11-19 20:34:10.254208,Regularized random forest with CV after using RandomizedSearchCV recs,0.976959275588349,,,,,,,0.0019435971369126,0.0770054329036869,0.0062423565048486,
+regularized_cross_validation_info_features_removed,2025-11-19 20:33:33.457367,Regularized random forest with CV,0.9669891987962445,,,,,,,0.0038238805102572,0.0908179111267681,0.0074034981149647,
+cross_validation_info_features_removed,2025-11-19 20:33:29.863581,RandomizedSearchCV,0.976959275588349,,"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.976959275588349,0.0770054329036869,0.0062423565048487,,,,,
+r2_mae_results_features_removed,2025-11-19 20:33:10.441730,First Random Forest,0.9717589608344585,,,,,,0.0836260000000004,,,,
+bagging_metrics,2025-11-19 20:30:42.269899,Bagging (Different Seeds),0.9744713791306944,0.0830350609177174,,,,,,,,,
+residual_ensemble_metrics,2025-11-19 20:30:38.004210,Residual Ensemble,0.9796491345963302,0.0747100962889896,,,,,,,,,
+regularized_cross_validation_recs_info,2025-11-19 20:28:09.238602,Regularized random forest with CV after using RandomizedSearchCV recs,0.9767646871815756,,,,,,,0.0026058857680196,0.0780045305348409,0.0069954711763356,
+regularized_cross_validation_info,2025-11-19 20:26:38.910475,Regularized random forest with CV,0.9654689832969257,,,,,,,0.0045304542886047,0.0937490476216181,0.0085192471134266,
+cross_validation_info,2025-11-19 20:26:35.222990,RandomizedSearchCV,0.9767646871815756,,"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.9767646871815756,0.0780045305348408,0.0069954711763356,,,,,
+r2_mae_results,2025-11-19 20:26:05.097977,First Random Forest,0.9740394069938596,,,,,,0.0823944999999996,,,,
+regularized_cross_validation_info_larger_leaf,2025-11-11 16:17:48.610582,,,,,,,,,0.006872043044413,0.1176629416672296,0.0114558362660137,0.9443529677775104
+regularized_cross_validation_info_more_trees,2025-11-11 16:12:07.380035,,,,,,,,,0.0046222257987493,0.0928071616912362,0.009069807714018,0.9657234862997596
