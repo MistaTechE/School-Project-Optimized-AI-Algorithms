@@ -24,7 +24,7 @@ def visualization(dataframe):
         sns.histplot(df[v].dropna(), kde=True)
         plt.title(f"{v} distribution")
         plt.tight_layout()
-        plt.savefig(f"figures/{v}_hist.png", bbox_inches='tight')
+        plt.savefig(f"data/{v}_hist.png", bbox_inches='tight')
         plt.close()
 
     #boxplots to show outliers
@@ -32,7 +32,7 @@ def visualization(dataframe):
     sns.boxplot(data=df[vars])
     plt.title("Boxplots: dew, severityScore, windgust")
     plt.tight_layout()
-    plt.savefig("figures/boxplots_dew_severity_wind.png")
+    plt.savefig("data/boxplots_dew_severity_wind.png")
     plt.close()
 
     #correlations with target
@@ -58,6 +58,6 @@ def visualization(dataframe):
         df[["dew","severityScore","windgust"]].rolling("7D").mean().plot(figsize=(10,4))
         plt.title("7-day rolling mean of dew, severityScore, windgust")
         plt.tight_layout()
-        plt.savefig("figures/rolling_trends.png")
+        plt.savefig("data/rolling_trends.png")
         plt.close()
 
