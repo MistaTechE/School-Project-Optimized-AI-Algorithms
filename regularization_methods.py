@@ -66,7 +66,7 @@ def regularized_rfr_CV_features_removed(dataframe):
 
     #return new dataframe and file name annotation
     stuff = "features_removed"
-    return new_filepath, stuff
+    return new_filepath, reduced_dataframe
 
 
 

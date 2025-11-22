@@ -1,10 +1,11 @@
 #main.py
 from combine_data import combine_csvs_to_dataframe
-from whole_main import whole_main
 from regularization_methods import regularized_rfr_CV_features_removed
 from pop_up import popup
 from datetime import datetime
-
+from ensemble_learning_techniques import residual_ensemble_rfr
+from csv_loading import load_data, data_inspection
+from visualization import visualization
 
 #entry point for program to run
 def main():
@@ -15,17 +16,23 @@ def main():
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     popup()
-    dataframe = whole_main(filepath)
+    print("###Loading Data###")
+    df = load_data(filepath)
+    #check out and fix data
+    print("###Data Inspection###")
+    dataframe = data_inspection(df)
     print()
     #print("***###*** Restarting program, using new datafame with less features ***###***")
     print("### Removing Low Importance Features ###")
-    new_filepath = regularized_rfr_CV_features_removed(dataframe)
+    new_filepath, new_dataframe = regularized_rfr_CV_features_removed(dataframe)
+    # df = load_data(new_filepath)
+    # new_dataframe = data_inspection(df)
     print("***** Starting ensemble methods *****")
-    print("###Residual Ensemble Random Forest")
-    new_dataframe = whole_main(new_filepath)
-    residual_ensemble_rfr(dataframe)
+    print("###Residual Ensemble Random Forest###")
+    residual_ensemble_rfr(new_dataframe)
     #print("***###*** Running RFR models again after removing lower importance features ***###***")
     print("")
+    visualization()
     #print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
     #new_dataframe = whole_main(new_filepath, stuff)
     print()
