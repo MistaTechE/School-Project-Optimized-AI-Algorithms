@@ -6,7 +6,7 @@ import seaborn as sns
 def visualization(dataframe):
     df = dataframe
 
-    vars = ["dew", "severityScore", "windgust"]
+    vars = ["dew", "severityScore", "healthRiskScore"]
 
     #summary statistics
     summary = df[vars].describe().T
@@ -30,21 +30,21 @@ def visualization(dataframe):
     #boxplots to show outliers
     plt.figure(figsize=(8,3))
     sns.boxplot(data=df[vars])
-    plt.title("Boxplots: dew, severityScore, windgust")
+    plt.title("Boxplots: dew, severityScore, healthRiskScore")
     plt.tight_layout()
-    plt.savefig("data/boxplots_dew_severity_wind.png")
+    plt.savefig("data/boxplots_dew_severity_healthRiskScore.png")
     plt.close()
 
     #correlations with target
-    target = "healthRiskScore"  # adjust if different
-    corrs = df[[*vars, target]].corr()[target].loc[vars]
+    target = "healthRiskScore"
+    corrs = df[vars].corr()[target].drop(target)
     print("\nCorrelation with target (healthRiskScore):")
     print(corrs)
 
-    #quick event analysis: high severity vs dew/windgust
+    #quick event analysis: high severity vs dew
     high_sev = df[df["severityScore"] >= df["severityScore"].quantile(0.90)]
     print("\nHigh-severity (top 10%) mean values:")
-    print(high_sev[["dew","windgust","severityScore","healthRiskScore"]].mean())
+    print(high_sev[["dew","severityScore","healthRiskScore"]].mean())
 
     #time trend (if you have a datetime column)
     if "datetimeEpoch" in df.columns or "datetime" in df.columns:
