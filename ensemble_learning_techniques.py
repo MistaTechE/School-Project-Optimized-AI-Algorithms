@@ -69,63 +69,63 @@ def residual_ensemble_rfr(dataframe, stuff=''):
     #print(f"Feature importances saved to 'data/residual_ensemble_feature_importance{suffix}.csv'.")
 
 
-def bagging_different_seeds(dataframe, stuff=''):
-    #different randome seeds
-    seeds = [64, 10, 2025, 7, 123]
-
-    #train, test, split
-    X = dataframe.drop(columns=["healthRiskScore"])
-    y = dataframe["healthRiskScore"]
-
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-    #set up to take predictions
-    predictions = []
-    fi_list = []
-    #use 5 different seeds to train 5 different models of rfr
-    for seed in seeds:
-        model = RandomForestRegressor(
-            n_estimators=413,
-            max_depth=14,
-            min_samples_split=5,
-            min_samples_leaf=1,
-            max_features='sqrt',
-            random_state=42,
-            n_jobs=-1
-        )
-        model.fit(X_train, y_train)
-        predictions.append(model.predict(X_test))
-        fi_list.append(model.feature_importances_)
-
-    #average predictions across all models
-    final_preds = np.mean(predictions, axis=0)
-
-    #metrics
-    r2 = r2_score(y_test, final_preds)
-    mae = mean_absolute_error(y_test, final_preds)
-
-    metrics_df = pd.DataFrame({
-        "Model": ["Bagging (Different Seeds)"],
-        "R² Score/Mean R²": [r2],
-        "MAE": [mae]
-    })
-
-    #if stuff not null
-    suffix = f"_{stuff}" if stuff else ""
-
-    metrics_df.to_csv(f"data/bagging_metrics{suffix}.csv", index=False)
-
-    #feature importance averaged across models
-    mean_fi = np.mean(fi_list, axis=0)
-
-    fi_df = pd.DataFrame({
-        "Feature": X.columns,
-        "Importance": mean_fi
-    }).sort_values("Importance", ascending=False)
-    fi_df.to_csv(f"data/bagging_feature_importance{suffix}.csv", index=False)
-
-    print(f"Mean Absolute Error (MAE): {mae:.3f}")
-    print(f"R² Score: {r2:.3f}")
-    #print(f"Feature importances saved to 'data/bagging_feature_importance{suffix}.csv'.")
-
+# def bagging_different_seeds(dataframe, stuff=''):
+#     #different randome seeds
+#     seeds = [64, 10, 2025, 7, 123]
+#
+#     #train, test, split
+#     X = dataframe.drop(columns=["healthRiskScore"])
+#     y = dataframe["healthRiskScore"]
+#
+#     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+#
+#     #set up to take predictions
+#     predictions = []
+#     fi_list = []
+#     #use 5 different seeds to train 5 different models of rfr
+#     for seed in seeds:
+#         model = RandomForestRegressor(
+#             n_estimators=413,
+#             max_depth=14,
+#             min_samples_split=5,
+#             min_samples_leaf=1,
+#             max_features='sqrt',
+#             random_state=42,
+#             n_jobs=-1
+#         )
+#         model.fit(X_train, y_train)
+#         predictions.append(model.predict(X_test))
+#         fi_list.append(model.feature_importances_)
+#
+#     #average predictions across all models
+#     final_preds = np.mean(predictions, axis=0)
+#
+#     #metrics
+#     r2 = r2_score(y_test, final_preds)
+#     mae = mean_absolute_error(y_test, final_preds)
+#
+#     metrics_df = pd.DataFrame({
+#         "Model": ["Bagging (Different Seeds)"],
+#         "R² Score/Mean R²": [r2],
+#         "MAE": [mae]
+#     })
+#
+#     #if stuff not null
+#     suffix = f"_{stuff}" if stuff else ""
+#
+#     metrics_df.to_csv(f"data/bagging_metrics{suffix}.csv", index=False)
+#
+#     #feature importance averaged across models
+#     mean_fi = np.mean(fi_list, axis=0)
+#
+#     fi_df = pd.DataFrame({
+#         "Feature": X.columns,
+#         "Importance": mean_fi
+#     }).sort_values("Importance", ascending=False)
+#     fi_df.to_csv(f"data/bagging_feature_importance{suffix}.csv", index=False)
+#
+#     print(f"Mean Absolute Error (MAE): {mae:.3f}")
+#     print(f"R² Score: {r2:.3f}")
+#     #print(f"Feature importances saved to 'data/bagging_feature_importance{suffix}.csv'.")
+#
 
