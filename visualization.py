@@ -16,6 +16,7 @@ def visualization(dataframe):
     summary["skew"] = df[vars].skew()
     summary["kurtosis"] = df[vars].kurtosis()
     print(summary)
+    summary.to_csv("data/summary_statistics.csv")
 
     #count of missing values
     print("\nMissing values:")
