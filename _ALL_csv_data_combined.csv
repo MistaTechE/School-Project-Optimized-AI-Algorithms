@@ -1,2 +1,2 @@
 CSV_File_NAME,last_modified,Model,R² Score/Mean R²,MAE
-residual_ensemble_metrics,2025-11-21 23:06:08.203312,Residual Ensemble,0.9811301437277634,0.0724635615131601
+residual_ensemble_metrics,2025-11-21 23:18:39.484487,Residual Ensemble,0.9811301437277634,0.0724635615131603
