@@ -2,7 +2,8 @@
 import shap
 import matplotlib.pyplot as plt
 
-def shapley (best_model):
+def shapley (best_model, dataframe):
+    X_test = dataframe[['dew', 'severityScore']]
     explainer = shap.TreeExplainer(best_model)
     #SHAP values
     shap_values = explainer.shap_values(X_test)

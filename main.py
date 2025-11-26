@@ -61,7 +61,7 @@ def main():
     combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
 
     best_model = cross_val_rfr(dataframe)
-    shapley(best_model)
+    shapley(best_model, new_dataframe)
 
 
 if __name__ == "__main__":
