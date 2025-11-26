@@ -115,7 +115,6 @@ def visualization(dataframe):
     plt.close()
 
 
-
     #top 10% severityScore bar chart
     high_sev = df[df["severityScore"] >= df["severityScore"].quantile(0.90)]
     high_sev_mean_health = high_sev["healthRiskScore"].mean()
@@ -133,6 +132,21 @@ def visualization(dataframe):
     plt.savefig("data/mean_healthriskscore_comparison.png", bbox_inches='tight')
 
 
+    #top 10% dew bar chart
+    high_dew = df[df["dew"] >= df["dew"].quantile(0.90)]
+    high_dew_mean_health = high_dew["healthRiskScore"].mean()
+    overall_mean_health = df["healthRiskScore"].mean()
+    print("Mean healthRiskScore (Top 10% dew):", high_dew_mean_health)
+    print("Overall mean healthRiskScore:", overall_mean_health)
+    means = [overall_mean_health, high_dew_mean_health]
+    labels = ['Overall', 'Top 10% dew']
+    plt.figure(figsize=(6,4))
+    plt.bar(labels, means, color=['skyblue', 'salmon'])
+    plt.ylabel('Mean healthRiskScore')
+    plt.title('Comparison of Mean healthRiskScore')
+    plt.ylim(df["healthRiskScore"].min() - 0.5, df["healthRiskScore"].max() + 0.5)
+    plt.tight_layout()
+    plt.savefig("data/mean_healthriskscore_top10_dew.png", bbox_inches='tight')
 
 
     #75th percentile for dew with severityScore boxplot
