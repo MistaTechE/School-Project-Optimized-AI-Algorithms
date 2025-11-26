@@ -77,10 +77,15 @@ def visualization(dataframe):
     plt.close()
 
     #violin plot
-    sns.violinplot(data=df[["dew","severityScore","healthRiskScore"]])
-    plt.title("Violin Plot: Dew, SeverityScore, HealthRiskScore")
-    plt.savefig("data/violin_plot.png")
+    sns.violinplot(data=df[["dew"]])
+    plt.title("Violin Plot: Dew")
+    plt.savefig("data/dew_violin_plot.png")
     plt.close()
+    sns.violinplot(data=df[["severityScore","healthRiskScore"]])
+    plt.title("SeverityScore, HealthRiskScore")
+    plt.savefig("data/ss_hrs_violin_plot.png")
+    plt.close()
+
 
 
     stats.probplot(df["healthRiskScore"].dropna(), dist="norm", plot=plt)
