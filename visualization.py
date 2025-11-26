@@ -1,8 +1,6 @@
 #visualization.py
-import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import scipy.stats as stats
 from scipy.stats import zscore
 from sklearn.cluster import KMeans
 
@@ -50,21 +48,6 @@ def visualization(dataframe):
     print("\nHigh-severity (top 10%) mean values:")
     print(high_sev[["dew","severityScore","healthRiskScore"]].mean())
 
-    #time trend (if you have a datetime column)
-    if "datetimeEpoch" in df.columns or "datetime" in df.columns:
-        #convert epoch if present
-        if "datetimeEpoch" in df.columns:
-            df["datetime"] = pd.to_datetime(df["datetimeEpoch"], unit='s')
-        else:
-            df["datetime"] = pd.to_datetime(df["datetime"])
-        #rolling mean example for trend
-        df.set_index("datetime", inplace=True)
-        df[["dew","severityScore","windgust"]].rolling("7D").mean().plot(figsize=(10,4))
-        plt.title("7-day rolling mean of dew, severityScore, windgust")
-        plt.tight_layout()
-        plt.savefig("data/rolling_trends.png")
-        plt.close()
-
     #pairwise relationships
     sns.pairplot(df[["dew","severityScore","healthRiskScore"]])
     plt.savefig("data/pairplot.png")
@@ -84,13 +67,6 @@ def visualization(dataframe):
     sns.violinplot(data=df[["severityScore","healthRiskScore"]])
     plt.title("SeverityScore, HealthRiskScore")
     plt.savefig("data/ss_hrs_violin_plot.png")
-    plt.close()
-
-
-
-    stats.probplot(df["healthRiskScore"].dropna(), dist="norm", plot=plt)
-    plt.title("QQ-Plot HealthRiskScore")
-    plt.savefig("data/qq_healthRiskScore.png")
     plt.close()
 
     #two predictors affecting the target:

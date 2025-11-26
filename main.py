@@ -6,6 +6,8 @@ from datetime import datetime
 from ensemble_learning_techniques import residual_ensemble_rfr
 from csv_loading import load_data, data_inspection
 from visualization import visualization
+from optimization_techniques import cross_val_rfr
+from shapley import shapley
 
 #entry point for program to run
 def main():
@@ -57,6 +59,9 @@ def main():
     #print(combined_df.head())
     #print(combined_df.tail())
     combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
+
+    best_model = cross_val_rfr(dataframe)
+    shapley(best_model)
 
 
 if __name__ == "__main__":

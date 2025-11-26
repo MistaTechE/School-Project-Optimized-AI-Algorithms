@@ -101,7 +101,7 @@ def cross_val_rfr(dataframe, stuff=''):
     print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
 
     #best model for later use
-    #return best_model
+    return best_model
 
 
 
