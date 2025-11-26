@@ -116,12 +116,48 @@ def visualization(dataframe):
 
 
 
+    #top 10% severityScore bar chart
+    high_sev = df[df["severityScore"] >= df["severityScore"].quantile(0.90)]
+    high_sev_mean_health = high_sev["healthRiskScore"].mean()
+    overall_mean_health = df["healthRiskScore"].mean()
+    print("Mean healthRiskScore (Top 10% severityScore):", high_sev_mean_health)
+    print("Overall mean healthRiskScore:", overall_mean_health)
+    means = [overall_mean_health, high_sev_mean_health]
+    labels = ['Overall', 'Top 10% severityScore']
+    plt.figure(figsize=(6,4))
+    plt.bar(labels, means, color=['skyblue', 'salmon'])
+    plt.ylabel('Mean healthRiskScore')
+    plt.title('Comparison of Mean healthRiskScore')
+    plt.ylim(df["healthRiskScore"].min()-0.5, df["healthRiskScore"].max()+0.5)
+    plt.tight_layout()
+    plt.savefig("data/mean_healthriskscore_comparison.png", bbox_inches='tight')
 
 
 
 
-
-
+    #75th percentile for dew with severityScore boxplot
+    dew_75 = df["dew"].quantile(0.75)
+    high_dew = df[df["dew"] >= dew_75]
+    mean_severity_high_dew = high_dew["severityScore"].mean()
+    mean_severity_overall = df["severityScore"].mean()
+    print(f"Mean severityScore for dew > 75th percentile: {mean_severity_high_dew:.2f}")
+    print(f"Overall mean severityScore: {mean_severity_overall:.2f}")
+    boxplot_data = [df["severityScore"], high_dew["severityScore"]]
+    labels = ['Overall', 'High Dew (>75th percentile)']
+    plt.figure(figsize=(8,5))
+    plt.boxplot(boxplot_data, labels=labels, patch_artist=True,
+            boxprops=dict(facecolor='lightgreen', color='black'),
+            showfliers=True,
+            medianprops=dict(color='red'),
+            whiskerprops=dict(color='black'),
+            capprops=dict(color='black'))
+    plt.ylabel('severityScore')
+    plt.title('Distribution of severityScore: Overall vs High Dew')
+    plt.tight_layout()
+    means = [mean_severity_overall, mean_severity_high_dew]
+    plt.plot([1, 2], means, color='blue', marker='D', markersize=8, linestyle='-', label='Mean')
+    plt.legend()
+    plt.savefig("data/boxplot_severity_high_dew.png", bbox_inches='tight')
 
 
 
