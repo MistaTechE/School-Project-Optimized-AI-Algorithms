@@ -60,8 +60,9 @@ def main():
     #print(combined_df.tail())
     combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
 
-    best_model = cross_val_rfr(dataframe)
+    best_model = residual_ensemble_rfr(new_dataframe)
     shapley(best_model, new_dataframe)
+    print("Done with shapley")
 
 
 if __name__ == "__main__":
