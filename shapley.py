@@ -1,8 +1,13 @@
 #shapley.py
 import shap
 import matplotlib.pyplot as plt
+import os
 
 def shapley (best_model, dataframe):
+    #so it will work in the virtual machine
+    os.environ["LOKY_MAX_CPU_COUNT"] = "1"
+    os.environ["JOBLIB_TEMP_FOLDER"] = "C:/TempJoblib"
+
     X_test = dataframe[['dew', 'severityScore']]
     explainer = shap.TreeExplainer(best_model)
     #SHAP values
@@ -28,4 +33,4 @@ def shapley (best_model, dataframe):
 
     shap.save_html("data/shap_force_plot_first_prediction.html", force_plot)
 
-    print("SHAP analysis complete. Plots saved to /data/")
+    print("SHAP analysis complete. Plots saved to data/shap_force_plot_first_prediction.html")

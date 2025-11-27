@@ -96,9 +96,9 @@ def cross_val_rfr(dataframe, stuff=''):
     cross_validation_info.to_csv(f"data/cross_validation_info{suffix}.csv", index=False)
 
     #print metrics
-    print("Best Hyperparameters found:", best_params)
-    print(f"Best CV R²: {best_score:.3f}")
-    print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
+    #print("Best Hyperparameters found:", best_params)
+    #print(f"Best CV R²: {best_score:.3f}")
+    #print(f"Mean MAE: {mae_scores.mean():.3f} | Std Dev: {mae_scores.std():.3f}")
 
     #best model for later use
     return best_model

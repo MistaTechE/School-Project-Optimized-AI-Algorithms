@@ -1,3 +1,3 @@
 CSV_File_NAME,Model,Best Params,Best CV R²,R² Score/Mean R²,Mean MAE,MAE Std Dev,last_modified,MAE
-residual_ensemble_metrics,Residual Ensemble,,,0.9811301437277634,,,2025-11-26 00:27:19.837440,0.0724635615131603
-cross_validation_info,RandomizedSearchCV,"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.9767646871815756,0.9767646871815756,0.0780045305348408,0.0069954711763356,2025-11-26 00:19:25.544872,
+residual_ensemble_metrics,Residual Ensemble,,,0.9811301437277636,,,2025-11-27 00:37:31.812912,0.0724635615131601
+cross_validation_info,RandomizedSearchCV,"{'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 413}",0.9767646871815756,0.9767646871815756,0.0780045305348408,0.0069954711763356,2025-11-26 17:38:38.161682,
