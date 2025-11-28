@@ -40,18 +40,6 @@ def shapley (best_model, dataframe):
     shap.summary_plot(shap_values, X_test, plot_type="bar")
     plt.savefig("data/shap_bar_chart.png", bbox_inches="tight")
 
-
-    print("starting force plot")
-    #prediction force plot
-    shap.initjs()
-    force_plot = shap.force_plot(
-        explainer.expected_value,
-        shap_values[0, :],
-        X_test.iloc[0, :]
-    )
-
-    shap.save_html("data/shap_force_plot_first_prediction.html", force_plot)
-
     print("SHAP analysis complete. Plots saved to data/shap_force_plot_first_prediction.html")
 
 

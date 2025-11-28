@@ -61,7 +61,7 @@ def main():
     combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
 
     best_model = residual_ensemble_rfr(new_dataframe)
-    #shapley(best_model, new_dataframe)
+    shapley(best_model, new_dataframe)
     print("Done with shapley")
 
 
