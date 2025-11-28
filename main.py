@@ -1,12 +1,9 @@
 #main.py
-from combine_data import combine_csvs_to_dataframe
 from regularization_methods import regularized_rfr_CV_features_removed
-from pop_up import popup
 from datetime import datetime
 from ensemble_learning_techniques import residual_ensemble_rfr
 from csv_loading import load_data, data_inspection
 from visualization import visualization
-from optimization_techniques import cross_val_rfr
 from shapley import shapley
 
 #entry point for program to run
@@ -43,6 +40,18 @@ def main():
     print()
     print("Program Pau :)")
 
+    #combining csv data so it’s easier to compare R2 and MAE
+    #folder_path = "data"
+    #combined_df = combine_csvs_to_dataframe(folder_path)
+    #print(combined_df.head())
+    #print(combined_df.tail())
+    #combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
+
+    best_model = residual_ensemble_rfr(new_dataframe)
+    shapley(best_model, new_dataframe)
+    print("Done with shapley")
+    print()
+
     #end time
     end_time = datetime.now()
     print()
@@ -52,17 +61,6 @@ def main():
     #print elapsed time
     elapsed = end_time - start_time
     print("Elapsed time:", elapsed)
-
-    #combining csv data so it’s easier to compare R2 and MAE
-    folder_path = "data"
-    combined_df = combine_csvs_to_dataframe(folder_path)
-    #print(combined_df.head())
-    #print(combined_df.tail())
-    combined_df.to_csv(f"_ALL_csv_data_combined.csv", index=False)
-
-    best_model = residual_ensemble_rfr(new_dataframe)
-    shapley(best_model, new_dataframe)
-    print("Done with shapley")
 
 
 if __name__ == "__main__":
