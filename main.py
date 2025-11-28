@@ -17,7 +17,7 @@ def main():
 
     filepath = "data\Data-Table_1.csv"
     print("***** Welcome to the Urban Air Quality and Health Risk Prediction Program *****")
-    popup()
+    #popup()
     print("###Loading Data###")
     df = load_data(filepath)
     #check out and fix data
